@@ -1,0 +1,229 @@
+/* ==========================================================================
+   AURELIUS COLLEGE PORTAL — CHARTS & DATA VISUALIZATIONS
+   ========================================================================== */
+
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   ENROLLMENT TREND (LINE / AREA CHART)
+   ========================================================================== */
+.enrollment-chart-container {
+  height: 220px;
+  width: 100%;
+  position: relative;
+}
+
+.chart-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chart-grid-line {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.chart-axis-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--text-muted);
+}
+
+.chart-line {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.4));
+}
+
+.chart-area {
+  fill: url(#enrollmentGradient);
+}
+
+.chart-dot {
+  fill: #38bdf8;
+  stroke: var(--bg-card);
+  stroke-width: 2;
+  transition: r var(--transition-fast), fill var(--transition-fast);
+  cursor: pointer;
+}
+
+.chart-dot:hover {
+  r: 6;
+  fill: #ffffff;
+  stroke: #38bdf8;
+}
+
+/* ==========================================================================
+   GRADE DISTRIBUTION (DONUT CHART)
+   ========================================================================== */
+.grade-donut-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.donut-svg-box {
+  width: 170px;
+  height: 170px;
+  position: relative;
+}
+
+.donut-segment {
+  fill: transparent;
+  stroke-width: 26;
+  transition: stroke-width var(--transition-fast), opacity var(--transition-fast);
+  cursor: pointer;
+}
+
+.donut-segment:hover {
+  stroke-width: 32;
+  opacity: 0.9;
+}
+
+.grade-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  gap: 8px;
+}
+
+.grade-legend-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.grade-legend-marker {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+}
+
+.grade-legend-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.grade-legend-value {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+/* ==========================================================================
+   DEPARTMENT ATTENDANCE (HORIZONTAL BARS)
+   ========================================================================== */
+.dept-attendance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.dept-attendance-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dept-label {
+  width: 90px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.dept-bar-track {
+  flex: 1;
+  height: 16px;
+  background-color: var(--bg-card-elevated);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border-subtle);
+}
+
+.dept-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d97706, #fbbf24);
+  border-radius: var(--radius-xs);
+  transition: width 800ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dept-axis-row {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 102px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   WEEKLY ATTENDANCE (VERTICAL BARS)
+   ========================================================================== */
+.weekly-attendance-chart-container {
+  height: 220px;
+  width: 100%;
+  position: relative;
+  padding-top: 10px;
+}
+
+.bar-rect {
+  fill: #ef4444;
+  rx: 3px;
+  ry: 3px;
+  transition: fill var(--transition-fast), transform var(--transition-fast);
+  cursor: pointer;
+}
+
+.bar-rect:hover {
+  fill: #f87171;
+  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.5));
+}
+
+/* ==========================================================================
+   INTERACTIVE TOOLTIPS
+   ========================================================================== */
+.chart-tooltip {
+  position: absolute;
+  padding: 6px 10px;
+  background-color: var(--bg-tooltip);
+  color: var(--text-heading);
+  border: 1px solid var(--border-card-hover);
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  z-index: 50;
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+  transform: translate(-50%, -100%) translateY(-6px);
+}
+
+.chart-tooltip.show {
+  opacity: 1;
+}

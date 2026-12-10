@@ -1,0 +1,3 @@
+@echo off
+echo Opening Aurelius College Portal in your default web browser...
+start "" "http://localhost:9090/"

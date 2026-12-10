@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurelius — Interactive College Management Portal</title>
+  <meta name="description" content="Aurelius College Management Portal — Enterprise academic administration dashboard for courses, student performance, attendance tracking, and campus announcements.">
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css?v=20261112-4">
+  <link rel="stylesheet" href="css/charts.css">
+  <link rel="stylesheet" href="css/assistant.css">
+</head>
+<body>
+  <!-- ====================================================================
+       AUTHENTICATION GATEWAY (LOGIN / SIGNUP)
+       ==================================================================== -->
+  <div id="view-auth"></div>
+
+  <!-- ====================================================================
+       MAIN APPLICATION SHELL (SHOWN WHEN LOGGED IN)
+       ==================================================================== -->
+  <div class="app-container" id="app-shell">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar" id="app-sidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <div class="brand-logo-badge" title="Aurelius College Portal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Aurelius</span>
+          <span class="brand-tagline">College Portal</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links (Dynamically built per role in app.js) -->
+      <nav class="sidebar-nav"></nav>
+
+        <!-- Sidebar Footer (Profile & Logout) -->
+      <div class="sidebar-footer" style="position: relative;">
+        <button class="user-profile-btn" id="user-profile-trigger" aria-controls="user-menu-popover" aria-expanded="false">
+          <div class="user-profile-info">
+            <div class="avatar-badge">AD</div>
+            <span class="user-name">Administrator</span>
+          </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        <div class="user-menu-popover" id="user-menu-popover" role="menu" aria-label="Switch user experience">
+          <div class="user-menu-header">
+            <span style="font-weight: 600;">Switch Experience</span>
+            <span style="font-size: 0.72rem; color: var(--text-muted);">Choose a demo role</span>
+          </div>
+          <button class="user-menu-item" type="button" data-switch-role="admin" role="menuitem">Administrator</button>
+          <button class="user-menu-item" type="button" data-switch-role="faculty" role="menuitem">Faculty</button>
+          <button class="user-menu-item" type="button" data-switch-role="student" role="menuitem">Student</button>
+          <button class="user-menu-item danger" id="logout-btn" type="button" title="Sign out">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </button>
+        </div>
+
+        <button class="collapse-btn" id="sidebar-collapse-btn" title="Toggle Sidebar">
+          <span class="collapse-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </span>
+          <span class="collapse-text">Collapse</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WRAPPER -->
+    <div class="main-wrapper">
+      <header class="top-header" role="banner">
+        <div class="header-left">
+          <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Open Navigation">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <h1 class="page-title" id="header-page-title">Dashboard</h1>
+          <p class="page-subtitle" id="header-page-subtitle">Aurelius College · Administrator · Aug 14, 2026</p>
+        </div>
+
+        <div class="header-right">
+          <!-- Global Quick Search -->
+          <div class="header-search">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="text" id="quick-search-input" placeholder="Quick search..." aria-label="Quick search" />
+            <span class="search-shortcut">⌘K</span>
+          </div>
+
+          <!-- Dark / Light Mode Toggle Button -->
+          <button class="header-icon-btn" id="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Light and Dark Mode">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+
+          <!-- Notification Bell -->
+          <div style="position: relative;">
+            <button class="header-icon-btn" id="notifications-btn" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span class="notification-badge" id="notification-badge-count">5</span>
+            </button>
+
+            <!-- Notifications Dropdown Popover -->
+            <div class="notifications-dropdown" id="notifications-dropdown">
+              <div class="notifications-dropdown-header">
+                <span>Notifications (5)</span>
+                <button class="btn-link" id="mark-all-read-btn" style="font-size: 0.76rem; color: var(--brand-gold-light);">Mark all as read</button>
+              </div>
+              <div class="notification-list">
+                <div class="notification-item unread">
+                  <span class="notif-title">Grade Submission Deadline</span>
+                  <span class="notif-desc">Faculty grade submission for CS401 closes in 48 hours.</span>
+                  <span class="notif-time">10m ago</span>
+                </div>
+                <div class="notification-item unread">
+                  <span class="notif-title">New Student Enrollment</span>
+                  <span class="notif-desc">STU009 David Miller enrolled in Structural Engineering.</span>
+                  <span class="notif-time">1h ago</span>
+                </div>
+                <div class="notification-item unread">
+                  <span class="notif-title">Attendance Alert</span>
+                  <span class="notif-desc">STU008 Omar Abdullah attendance dropped below 65%.</span>
+                  <span class="notif-time">3h ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Avatar Badge -->
+          <div class="user-avatar-btn" title="Profile">
+            <span>AD</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Application Views -->
+      <main class="main-content" id="main-content">
+        <!-- Student Views -->
+        <section id="view-student-dashboard" class="view-section"></section>
+        <section id="view-ai-assistant" class="view-section"></section>
+        <section id="view-student-courses" class="view-section"></section>
+        <section id="view-student-grades" class="view-section"></section>
+
+        <!-- Faculty Views -->
+        <section id="view-faculty-dashboard" class="view-section"></section>
+        <section id="view-faculty-attendance" class="view-section"></section>
+        <section id="view-faculty-grades" class="view-section"></section>
+
+        <!-- Admin Views -->
+        <section id="view-dashboard" class="view-section active-view"></section>
+        <section id="view-courses" class="view-section"></section>
+        <section id="view-students" class="view-section"></section>
+        <section id="view-attendance" class="view-section"></section>
+        <section id="view-announcements" class="view-section"></section>
+        <section id="view-grades" class="view-section"></section>
+        <section id="view-schedule" class="view-section"></section>
+      </main>
+    </div>
+
+    <!-- Floating Help Button -->
+    <button class="floating-help-btn" id="floating-help-btn" title="Quick Help & Shortcuts">?</button>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Modals -->
+    <div class="modal-backdrop" id="modal-add-student">
+      <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="title-add-student">
+        <div class="modal-header">
+          <h2 class="modal-title" id="title-add-student">Add New Student</h2>
+          <button class="btn-link" data-close-modal="modal-add-student">✕</button>
+        </div>
+        <form id="form-add-student">
+          <div class="modal-body">
+            <div class="form-group">
+              <label class="form-label" for="add-student-name">Full Name</label>
+              <input type="text" class="form-input" id="add-student-name" name="name" required placeholder="e.g. David Miller" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="add-student-id">Student ID</label>
+                <input type="text" class="form-input" id="add-student-id" name="studentId" placeholder="e.g. STU009" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="add-student-dept">Department</label>
+                <select class="form-select" id="add-student-dept" name="department" required>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Engineering">Engineering</option>
+                  <option value="Business">Business</option>
+                  <option value="Sciences">Sciences</option>
+                  <option value="Medicine">Medicine</option>
+                  <option value="Humanities">Humanities</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="add-student-year">Academic Year</label>
+                <select class="form-select" id="add-student-year" name="year" required>
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                  <option value="4th Year">4th Year</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="add-student-status">Academic Status</label>
+                <select class="form-select" id="add-student-status" name="status" required>
+                  <option value="active">Active</option>
+                  <option value="warning">Warning</option>
+                  <option value="at-risk">At-Risk</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="add-student-gpa">GPA</label>
+                <input type="number" step="0.01" min="0" max="4.00" class="form-input" id="add-student-gpa" name="gpa" value="3.50" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="add-student-attendance">Attendance (%)</label>
+                <input type="number" min="0" max="100" class="form-input" id="add-student-attendance" name="attendance" value="92" required />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="modal-add-student">Cancel</button>
+            <button type="submit" class="btn btn-primary">Enroll Student</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-add-course">
+      <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="title-add-course">
+        <div class="modal-header">
+          <h2 class="modal-title" id="title-add-course">Add New Course</h2>
+          <button class="btn-link" data-close-modal="modal-add-course">✕</button>
+        </div>
+        <form id="form-add-course">
+          <div class="modal-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="add-course-code">Course Code</label>
+                <input type="text" class="form-input" id="add-course-code" name="code" placeholder="e.g. CS502" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="add-course-credits">Credits</label>
+                <input type="text" class="form-input" id="add-course-credits" name="credits" value="3 cr" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="add-course-title">Course Title</label>
+              <input type="text" class="form-input" id="add-course-title" name="title" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="add-course-instructor">Instructor</label>
+                <input type="text" class="form-input" id="add-course-instructor" name="instructor" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="add-course-enrolled">Enrolled</label>
+                <input type="number" class="form-input" id="add-course-enrolled" name="enrolled" value="30" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="add-course-dept">Department</label>
+                <select class="form-select" id="add-course-dept" name="department" required>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Engineering">Engineering</option>
+                  <option value="Business">Business</option>
+                  <option value="Sciences">Sciences</option>
+                  <option value="Medicine">Medicine</option>
+                  <option value="Humanities">Humanities</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="add-course-schedule">Schedule</label>
+                <input type="text" class="form-input" id="add-course-schedule" name="schedule" placeholder="e.g. Mon/Wed 10:00–11:30" required />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="modal-add-course">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create Course</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-add-announcement">
+      <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="title-add-announcement">
+        <div class="modal-header">
+          <h2 class="modal-title" id="title-add-announcement">Publish Announcement</h2>
+          <button class="btn-link" data-close-modal="modal-add-announcement">✕</button>
+        </div>
+        <form id="form-add-announcement">
+          <div class="modal-body">
+            <div class="form-group">
+              <label class="form-label" for="add-ann-title">Headline</label>
+              <input type="text" class="form-input" id="add-ann-title" name="title" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="add-ann-priority">Priority</label>
+                <select class="form-select" id="add-ann-priority" name="priority" required>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="add-ann-category">Category</label>
+                <select class="form-select" id="add-ann-category" name="category" required>
+                  <option value="Examinations">Examinations</option>
+                  <option value="Facilities">Facilities</option>
+                  <option value="Events">Events</option>
+                  <option value="Financial">Financial</option>
+                  <option value="Infrastructure">Infrastructure</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="add-ann-author">Issuing Body</label>
+              <input type="text" class="form-input" id="add-ann-author" name="author" value="Academic Office" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="add-ann-content">Content</label>
+              <textarea class="form-textarea" id="add-ann-content" name="content" rows="4" required></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="modal-add-announcement">Cancel</button>
+            <button type="submit" class="btn btn-primary">Publish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-help">
+      <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="title-help">
+        <div class="modal-header">
+          <h2 class="modal-title" id="title-help">Portal Shortcuts & Roles</h2>
+          <button class="btn-link" data-close-modal="modal-help">✕</button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px;">
+            Aurelius Multi-Role Portal allows instantaneous switching between <strong>Student</strong>, <strong>Faculty</strong>, and <strong>Administrator</strong> personas.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: var(--bg-pill); border-radius: var(--radius-sm);">
+              <span style="font-weight: 600;">Switch Experience</span>
+              <span style="font-size: 0.8rem; color: var(--brand-gold-light);">Click bottom-left profile badge</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: var(--bg-pill); border-radius: var(--radius-sm);">
+              <span style="font-weight: 600;">Global Quick Search</span>
+              <kbd class="mono-text" style="background: var(--bg-card); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border-subtle);">⌘K</kbd>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-close-modal="modal-help">Got it</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main JavaScript Module -->
+  <script type="module" src="js/app.js?v=20261112-5"></script>
+</body>
+</html>

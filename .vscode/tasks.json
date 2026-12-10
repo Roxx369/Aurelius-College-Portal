@@ -1,0 +1,17 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Aurelius College Portal (Servlet)",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"backend-servlet\\run.bat"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
